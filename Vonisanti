@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Refresh Frame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Bar status di atas */
+        .status-bar {
+            background: #111;
+            border-bottom: 1px solid #222;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #00ff88;
+            flex-shrink: 0;
+        }
+
+        .status-bar .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        .status-bar .timer {
+            margin-left: auto;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Iframe mengisi seluruh sisa layar */
+        iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="status-bar">
+        <div class="dot"></div>
+        <span>AUTO REFRESH — 2s</span>
+        <span class="timer" id="countdown">2</span>
+    </div>
+
+    <iframe 
+        id="mainFrame"
+        src="https://samonarahsanihhh.blogspot.com/2026/05/video-bodymargin0background000.html?m=1"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <script>
+        const frame = document.getElementById('mainFrame');
+        const countdownEl = document.getElementById('countdown');
+        const INTERVAL = 2000; // 2 detik
+        let count = 2;
+
+        // Countdown visual
+        const countInterval = setInterval(() => {
+            count--;
+            if (count < 0) count = 2;
+            countdownEl.textContent = count;
+        }, 1000);
+
+        // Auto refresh iframe setiap 2 detik
+        setInterval(() => {
+            // Menggunakan teknik reload src agar benar-benar refresh
+            const currentSrc = frame.src;
+            frame.src = '';
+            setTimeout(() => {
+                frame.src = currentSrc;
+            }, 50);
+        }, INTERVAL);
+    </script>
+
+</body>
+</html>
